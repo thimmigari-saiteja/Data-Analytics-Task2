@@ -1,0 +1,61 @@
+-- Create Database
+CREATE DATABASE task2_db;
+USE task2_db;
+
+-- Create Customers Table
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+-- Create Orders Table
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    amount INT,
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+);
+
+-- Insert Data into Customers
+INSERT INTO Customers VALUES 
+(1, 'Sai'), 
+(2, 'Ravi'), 
+(3, 'Kiran');
+
+-- Insert Data into Orders
+INSERT INTO Orders VALUES 
+(101, 1, 500),
+(102, 2, 700),
+(103, 1, 300);
+
+-- View Customers Table
+SELECT * FROM Customers;
+
+-- View Orders Table
+SELECT * FROM Orders;
+
+-- INNER JOIN (Customer + Orders)
+SELECT c.name, o.amount
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id;
+
+-- Total Sales per Customer
+SELECT c.name, SUM(o.amount) AS total_sales
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.name;
+
+-- Total Orders per Customer
+SELECT c.name, COUNT(o.order_id) AS total_orders
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.name;
+
+-- Final Dataset for Export
+SELECT c.customer_id, c.name, o.amount
+FROM Customers c
+JOIN Orders o
+ON c.customer_id = o.customer_id;
